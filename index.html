@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سكينة — مساحة تركيز وتنفّس هادئة</title>
+  <meta name="description" content="سكينة هي صفحة ويب تفاعلية هادئة للتركيز العميق وتنظيم المهام وتمارين التنفّس مع أصوات طبيعية مولّدة لحظياً دون الحاجة لاتصال بالإنترنت.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       Design System — Warm Editorial Limestone
+       ========================================= */
+    :root {
+      --bg-base: #f4efe6;
+      --bg-glow-1: rgba(61, 90, 76, 0.06);
+      --bg-glow-2: rgba(184, 93, 59, 0.055);
+      --surface: #fcfaf6;
+      --surface-elevated: #ffffff;
+      --surface-muted: #ebe4d7;
+      --ink: #23201c;
+      --ink-soft: #5c564e;
+      --ink-faint: #8c8479;
+      --accent: #3d5a4c;
+      --accent-hover: #30483c;
+      --accent-soft: rgba(61, 90, 76, 0.11);
+      --accent-contrast: #f9f7f3;
+      --warm: #b55a3a;
+      --warm-soft: rgba(181, 90, 58, 0.12);
+      --border: rgba(35, 32, 28, 0.09);
+      --border-strong: rgba(35, 32, 28, 0.16);
+      --ring-track: rgba(35, 32, 28, 0.08);
+      --shadow-sm: 0 2px 10px rgba(35, 32, 28, 0.04);
+      --shadow-md: 0 12px 36px rgba(35, 32, 28, 0.065), 0 2px 8px rgba(35, 32, 28, 0.03);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      --font-sans: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+      --font-serif: 'Amiri', Georgia, serif;
+      --transition: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #1b1916;
+      --bg-glow-1: rgba(122, 163, 141, 0.08);
+      --bg-glow-2: rgba(209, 130, 99, 0.06);
+      --surface: #24211d;
+      --surface-elevated: #2b2722;
+      --surface-muted: #2f2a24;
+      --ink: #efe9de;
+      --ink-soft: #b5ab9d;
+      --ink-faint: #7d7569;
+      --accent: #7da691;
+      --accent-hover: #91b8a4;
+      --accent-soft: rgba(125, 166, 145, 0.15);
+      --accent-contrast: #161816;
+      --warm: #d48363;
+      --warm-soft: rgba(212, 131, 99, 0.15);
+      --border: rgba(239, 233, 222, 0.09);
+      --border-strong: rgba(239, 233, 222, 0.16);
+      --ring-track: rgba(239, 233, 222, 0.09);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.22);
+      --shadow-md: 0 14px 40px rgba(0, 0, 0, 0.32), 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Active mode shifts the accent subtly toward terracotta during breaks */
+    body[data-mode="short"],
+    body[data-mode="long"] {
+      --active-accent: var(--warm);
+      --active-accent-soft: var(--warm-soft);
+    }
+
+    body[data-mode="focus"],
+    body[data-mode="breath"] {
+      --active-accent: var(--accent);
+      --active-accent-soft: var(--accent-soft);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 65% 55% at 15% 10%, var(--bg-glow-1), transparent 70%),
+        radial-gradient(ellipse 55% 50% at 88% 85%, var(--bg-glow-2), transparent 70%);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 360ms ease, color 360ms ease;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.028;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* =========================================
+       Header
+       ========================================= */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--ink-faint);
+      font-weight: 400;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+    }
+
+    .view-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .view-btn:hover {
+      color: var(--ink);
+    }
+
+    .view-btn.active {
+      background: var(--surface-elevated);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* =========================================
+       Primary Stage Card (Timer & Breathing)
+       ========================================= */
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px 34px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 24px;
+      transition: background-color 360ms ease, border-color 360ms ease;
+    }
+
+    .stage-panel {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      animation: fadeIn 320ms ease;
+    }
+
+    .stage-panel[hidden] {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface-muted);
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+    }
+
+    .mode-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 7px 18px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .mode-tab:hover {
+      color: var(--ink);
+    }
+
+    .mode-tab.active {
+      background: var(--active-accent);
+      color: var(--accent-contrast);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Timer Dial */
+    .dial-wrap {
+      position: relative;
+      width: min(300px, 74vw);
+      height: min(300px, 74vw);
+      display: grid;
+      place-items: center;
+      margin: 4px 0;
+    }
+
+    .dial-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      overflow: visible;
+    }
+
+    .dial-track {
+      fill: none;
+      stroke: var(--ring-track);
+      stroke-width: 7;
+    }
+
+    .dial-progress {
+      fill: none;
+      stroke: var(--active-accent);
+      stroke-width: 7;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 320ms ease;
+    }
+
+    .dial-ticks circle {
+      fill: var(--ink-faint);
+      opacity: 0.25;
+    }
+
+    .dial-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 20px;
+    }
+
+    .timer-display {
+      font-size: clamp(3rem, 9vw, 4.1rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--ink);
+      direction: ltr;
+    }
+
+    .timer-status {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .active-task-banner {
+      max-width: 440px;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .active-task-banner strong {
+      color: var(--ink);
+      font-weight: 600;
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Primary Controls */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--active-accent);
+      color: var(--accent-contrast);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 12px 34px;
+      min-width: 148px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(35, 32, 28, 0.14);
+      transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 9px 22px rgba(35, 32, 28, 0.18);
+      filter: brightness(1.06);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition);
+    }
+
+    .btn-secondary:hover {
+      color: var(--ink);
+      border-color: var(--ink-faint);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary svg,
+    .btn-secondary svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Session Dots & Stats */
+    .session-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      font-size: 0.85rem;
+      color: var(--ink-faint);
+    }
+
+    .session-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .session-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--ring-track);
+      border: 1px solid var(--border-strong);
+      transition: all 300ms ease;
+    }
+
+    .session-dot.filled {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.1);
+    }
+
+    .kbd-hint {
+      font-size: 0.78rem;
+      color: var(--ink-faint);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      background: var(--surface-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 1px 6px;
+      color: var(--ink-soft);
+    }
+
+    /* =========================================
+       Breathing Visualizer
+       ========================================= */
+    .breath-orb-wrap {
+      position: relative;
+      width: min(290px, 72vw);
+      height: min(290px, 72vw);
+      display: grid;
+      place-items: center;
+      margin: 8px 0;
+    }
+
+    .breath-ring {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.1;
+      transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+    }
+
+    .breath-ring-outer {
+      width: 240px;
+      height: 240px;
+      opacity: 0.08;
+    }
+
+    .breath-ring-mid {
+      width: 185px;
+      height: 185px;
+      opacity: 0.14;
+    }
+
+    .breath-core {
+      position: relative;
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      background: var(--surface-elevated);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      z-index: 2;
+      transition: transform 1s ease-in-out;
+    }
+
+    .breath-phase {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .breath-count {
+      font-size: 1.1rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .breath-desc {
+      max-width: 440px;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    /* =========================================
+       Bottom Two-Column Workspace
+       ========================================= */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: background-color 360ms ease, border-color 360ms ease;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--ink-faint);
+    }
+
+    .text-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-faint);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+    }
+
+    .text-btn:hover {
+      color: var(--warm);
+      background: var(--warm-soft);
+    }
+
+    /* Ambient Sound Mixer */
+    .sound-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sound-tile {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: all var(--transition);
+    }
+
+    .sound-tile.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .sound-toggle {
+      appearance: none;
+      border: none;
+      background: transparent;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .sound-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sound-label svg {
+      width: 18px;
+      height: 18px;
+      color: var(--ink-soft);
+      flex-shrink: 0;
+      transition: color var(--transition);
+    }
+
+    .sound-tile.active .sound-label svg {
+      color: var(--accent);
+    }
+
+    .sound-state-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      transition: background-color var(--transition);
+    }
+
+    .sound-tile.active .sound-state-dot {
+      background: var(--accent);
+    }
+
+    .volume-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--ring-track);
+      outline: none;
+      cursor: pointer;
+      direction: ltr;
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--surface-elevated);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 150ms ease;
+    }
+
+    .volume-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    .volume-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--surface-elevated);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .sound-note {
+      font-size: 0.78rem;
+      color: var(--ink-faint);
+      line-height: 1.5;
+    }
+
+    /* Task Manager */
+    .task-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .task-input {
+      flex: 1;
+      min-width: 0;
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      color: var(--ink);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .task-input::placeholder {
+      color: var(--ink-faint);
+    }
+
+    .task-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .btn-add {
+      appearance: none;
+      border: none;
+      background: var(--ink);
+      color: var(--bg-base);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    .btn-add:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-left: 2px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      transition: all var(--transition);
+    }
+
+    .task-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .task-item.is-focus {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .task-check {
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: transparent;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+
+    .task-check:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .task-check:checked::after {
+      content: "";
+      width: 5px;
+      height: 9px;
+      border: solid var(--accent-contrast);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-1px, -1px);
+    }
+
+    .task-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.92rem;
+      color: var(--ink);
+      cursor: pointer;
+      word-break: break-word;
+    }
+
+    .task-item.done .task-text {
+      text-decoration: line-through;
+      color: var(--ink-faint);
+    }
+
+    .task-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .task-mini-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-faint);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .task-mini-btn:hover {
+      color: var(--ink);
+      background: var(--surface-muted);
+    }
+
+    .task-mini-btn.delete:hover {
+      color: var(--warm);
+      background: var(--warm-soft);
+    }
+
+    .task-mini-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .task-empty {
+      text-align: center;
+      padding: 20px 12px;
+      font-size: 0.88rem;
+      color: var(--ink-faint);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+    }
+
+    /* =========================================
+       Quote Footer
+       ========================================= */
+    .quote-bar {
+      text-align: center;
+      padding: 16px 20px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quote-text {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--ink-soft);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    .quote-refresh {
+      font-size: 0.78rem;
+      color: var(--ink-faint);
+    }
+
+    /* Subtle toast notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--bg-base);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 20;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================
+       Responsive
+       ========================================= */
+    @media (max-width: 780px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        flex-wrap: wrap;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .app-shell {
+        padding: 16px 14px 40px;
+        gap: 20px;
+      }
+
+      .stage-card {
+        padding: 24px 18px 26px;
+      }
+
+      .sound-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .kbd-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body data-mode="focus">
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <h1>سكينة</h1>
+        <span class="brand-sub">مساحة هادئة للتركيز والتنفّس</span>
+      </div>
+
+      <div class="topbar-actions">
+        <nav class="view-switcher" aria-label="تبديل وضع الصفحة">
+          <button type="button" class="view-btn active" id="viewFocusBtn" data-view="focus">التركيز</button>
+          <button type="button" class="view-btn" id="viewBreathBtn" data-view="breath">التنفّس</button>
+        </nav>
+
+        <button type="button" class="icon-btn" id="chimeToggleBtn" title="تنبيه صوتي عند انتهاء الجلسة" aria-label="تفعيل أو كتم التنبيه الصوتي">
+          <svg id="chimeIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <svg id="chimeIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            <path d="M18.63 13A17.89 17.89 0 0 1 18 8"></path>
+            <path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"></path>
+            <path d="M18 8a6 6 0 0 0-9.33-5"></path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="تبديل المظهر" aria-label="تبديل بين المظهر النهاري والليلي">
+          <svg id="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Interactive Stage -->
+    <main class="stage-card">
+      <!-- Focus Timer Panel -->
+      <section class="stage-panel" id="focusPanel" aria-label="مؤقت التركيز">
+        <div class="mode-tabs" role="tablist" aria-label="نوع الجلسة">
+          <button type="button" role="tab" class="mode-tab active" id="modeFocusBtn" data-mode="focus" aria-selected="true">تركيز · 25 د</button>
+          <button type="button" role="tab" class="mode-tab" id="modeShortBtn" data-mode="short" aria-selected="false">استراحة · 5 د</button>
+          <button type="button" role="tab" class="mode-tab" id="modeLongBtn" data-mode="long" aria-selected="false">طويلة · 15 د</button>
+        </div>
+
+        <div class="dial-wrap">
+          <svg class="dial-svg" viewBox="0 0 260 260" aria-hidden="true">
+            <g class="dial-ticks" id="dialTicks"></g>
+            <circle class="dial-track" cx="130" cy="130" r="108"></circle>
+            <circle class="dial-progress" id="dialProgress" cx="130" cy="130" r="108"></circle>
+          </svg>
+          <div class="dial-center">
+            <div class="timer-display" id="timerDisplay" aria-live="off">25:00</div>
+            <div class="timer-status" id="timerStatus">جاهز للبدء</div>
+          </div>
+        </div>
+
+        <div class="active-task-banner" id="activeTaskBanner" hidden>
+          <span>المهمة الحالية:</span>
+          <strong id="activeTaskText"></strong>
+        </div>
+
+        <div class="controls">
+          <button type="button" class="btn-secondary" id="resetBtn" aria-label="إعادة ضبط المؤقت">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span>إعادة</span>
+          </button>
+
+          <button type="button" class="btn-primary" id="startPauseBtn">
+            <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+            <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+            </svg>
+            <span id="startPauseLabel">ابدأ</span>
+          </button>
+
+          <button type="button" class="btn-secondary" id="skipBtn" aria-label="الانتقال للجلسة التالية">
+            <span>تخطّي</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="session-meta">
+          <div class="session-dots" id="sessionDots" title="دورات التركيز المكتملة اليوم">
+            <span class="session-dot"></span>
+            <span class="session-dot"></span>
+            <span class="session-dot"></span>
+            <span class="session-dot"></span>
+          </div>
+          <span id="sessionCountText">0 جلسة مكتملة اليوم</span>
+          <span class="kbd-hint">اختصار: <kbd>Space</kbd> تشغيل · <kbd>R</kbd> إعادة</span>
+        </div>
+      </section>
+
+      <!-- Breathing Exercise Panel -->
+      <section class="stage-panel" id="breathPanel" aria-label="تمرين التنفس" hidden>
+        <div class="mode-tabs" role="tablist" aria-label="نمط التنفس">
+          <button type="button" role="tab" class="mode-tab active" id="breathBoxBtn" data-pattern="box" aria-selected="true">تنفّس متوازن · 4-4-4-4</button>
+          <button type="button" role="tab" class="mode-tab" id="breathRelaxBtn" data-pattern="relax" aria-selected="false">استرخاء عميق · 4-7-8</button>
+        </div>
+
+        <div class="breath-orb-wrap">
+          <div class="breath-ring breath-ring-outer" id="breathRingOuter"></div>
+          <div class="breath-ring breath-ring-mid" id="breathRingMid"></div>
+          <div class="breath-core" id="breathCore">
+            <div class="breath-phase" id="breathPhase">استعد</div>
+            <div class="breath-count" id="breathCount">—</div>
+          </div>
+        </div>
+
+        <p class="breath-desc" id="breathDesc">اجلس بوضعية مريحة، وأرخِ كتفيك، ثم اتبع إيقاع الدائرة الهادئ لإعادة صفاء ذهنك.</p>
+
+        <div class="controls">
+          <button type="button" class="btn-primary" id="breathToggleBtn">
+            <span id="breathToggleLabel">ابدأ التمرين</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Workspace: Ambient Sounds & Tasks -->
+    <div class="workspace-grid">
+      <!-- Ambient Soundscape Card -->
+      <section class="card" aria-label="الأجواء الصوتية">
+        <div class="card-header">
+          <h2 class="card-title">الأجواء الصوتية</h2>
+          <button type="button" class="text-btn" id="stopAllSoundsBtn" hidden>إيقاف الكل</button>
+        </div>
+
+        <div class="sound-grid">
+          <div class="sound-tile" data-sound="rain">
+            <button type="button" class="sound-toggle" id="soundBtnRain" aria-pressed="false">
+              <span class="sound-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"></path>
+                  <line x1="8" y1="19" x2="8" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                  <line x1="16" y1="19" x2="16" y2="21"></line>
+                </svg>
+                <span>مطر خفيف</span>
+              </span>
+              <span class="sound-state-dot"></span>
+            </button>
+            <input type="range" class="volume-slider" id="volRain" min="0" max="1" step="0.02" value="0.45" aria-label="مستوى صوت المطر">
+          </div>
+
+          <div class="sound-tile" data-sound="waves">
+            <button type="button" class="sound-toggle" id="soundBtnWaves" aria-pressed="false">
+              <span class="sound-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.5 5-1"></path>
+                  <path d="M2 17c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.5 5-1"></path>
+                </svg>
+                <span>أمواج هادئة</span>
+              </span>
+              <span class="sound-state-dot"></span>
+            </button>
+            <input type="range" class="volume-slider" id="volWaves" min="0" max="1" step="0.02" value="0.4" aria-label="مستوى صوت الأمواج">
+          </div>
+
+          <div class="sound-tile" data-sound="wind">
+            <button type="button" class="sound-toggle" id="soundBtnWind" aria-pressed="false">
+              <span class="sound-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.59 4.59A2 2 0 1 1 11 8H2"></path>
+                  <path d="M12.59 19.41A2 2 0 1 0 14 16H2"></path>
+                  <path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"></path>
+                </svg>
+                <span>نسيم المساء</span>
+              </span>
+              <span class="sound-state-dot"></span>
+            </button>
+            <input type="range" class="volume-slider" id="volWind" min="0" max="1" step="0.02" value="0.35" aria-label="مستوى صوت النسيم">
+          </div>
+
+          <div class="sound-tile" data-sound="warm">
+            <button type="button" class="sound-toggle" id="soundBtnWarm" aria-pressed="false">
+              <span class="sound-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2c.5 3.5-2 5.5-2 9a4 4 0 0 0 8 0c0-2-1-4-2-5.5.5 2.5-1 4-2 4 0-3-1-5.5-2-7.5z"></path>
+                  <path d="M5 14a7 7 0 0 0 14 0"></path>
+                </svg>
+                <span>ضوضاء دافئة</span>
+              </span>
+              <span class="sound-state-dot"></span>
+            </button>
+            <input type="range" class="volume-slider" id="volWarm" min="0" max="1" step="0.02" value="0.5" aria-label="مستوى صوت الضوضاء الدافئة">
+          </div>
+        </div>
+
+        <p class="sound-note">تُولَّد جميع الأصوات مباشرةً داخل المتصفح بتقنية Web Audio، ويمكنك مزج أكثر من صوت معاً دون استهلاك أي بيانات.</p>
+      </section>
+
+      <!-- Session Tasks Card -->
+      <section class="card" aria-label="مهام الجلسة">
+        <div class="card-header">
+          <h2 class="card-title">مهام الجلسة</h2>
+          <span class="card-meta" id="taskProgressText">0 / 0 منجزة</span>
+        </div>
+
+        <form class="task-form" id="taskForm" autocomplete="off">
+          <input type="text" class="task-input" id="taskInput" placeholder="أضف مهمة تودّ إنجازها الآن..." maxlength="120" aria-label="مهمة جديدة">
+          <button type="submit" class="btn-add" id="addTaskBtn">إضافة</button>
+        </form>
+
+        <ul class="task-list" id="taskList"></ul>
+      </section>
+    </div>
+
+    <!-- Calm Quote Footer -->
+    <footer class="quote-bar">
+      <p class="quote-text" id="quoteText"></p>
+      <button type="button" class="text-btn quote-refresh" id="quoteRefreshBtn">اقتباس آخر</button>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =========================================
+         Storage Helpers & State
+         ========================================= */
+      const STORAGE_KEY = 'sakina_state_v1';
+      const TODAY_KEY = new Date().toISOString().slice(0, 10);
+
+      const DURATIONS = {
+        focus: 25 * 60,
+        short: 5 * 60,
+        long: 15 * 60
+      };
+
+      const MODE_LABELS = {
+        focus: 'تركيز عميق',
+        short: 'استراحة قصيرة',
+        long: 'استراحة طويلة'
+      };
+
+      const QUOTES = [
+        '«قليلٌ دائم خيرٌ من كثيرٍ منقطع.»',
+        '«الهدوء لا يعني غياب الضجيج، بل حضور الطمأنينة في القلب.»',
+        '«ابدأ بخطوة صغيرة صادقة؛ فالطرق الطويلة تُطوى بهدوء.»',
+        '«إتقان العمل ثمرة التركيز على لحظة واحدة في كل مرة.»',
+        '«امنح ذهنك استراحة، فالأفكار الصافية تنبت في المساحات الهادئة.»',
+        '«الوقت أوسع حين نرتّب أولوياتنا بوضوح وسكينة.»'
+      ];
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          return JSON.parse(raw) || {};
+        } catch {
+          return {};
+        }
+      }
+
+      const saved = loadState();
+      const state = {
+        theme: saved.theme === 'dark' ? 'dark' : 'light',
+        chimeEnabled: saved.chimeEnabled !== false,
+        completedSessions: saved.sessionDate === TODAY_KEY ? (saved.completedSessions || 0) : 0,
+        tasks: Array.isArray(saved.tasks) ? saved.tasks : [
+          { id: 't1', text: 'تحديد أهم هدف لهذه الساعة', done: false },
+          { id: 't2', text: 'إغلاق التنبيهات المشتّتة والبدء بهدوء', done: false }
+        ],
+        activeTaskId: saved.activeTaskId || 't1',
+        view: 'focus',
+        mode: 'focus',
+        remaining: DURATIONS.focus,
+        total: DURATIONS.focus,
+        running: false,
+        timerId: null,
+        quoteIndex: Math.floor(Math.random() * QUOTES.length)
+      };
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            theme: state.theme,
+            chimeEnabled: state.chimeEnabled,
+            sessionDate: TODAY_KEY,
+            completedSessions: state.completedSessions,
+            tasks: state.tasks,
+            activeTaskId: state.activeTaskId
+          }));
+        } catch {
+          // Ignore storage quota errors
+        }
+      }
+
+      /* =========================================
+         DOM References
+         ========================================= */
+      const el = {
+        html: document.documentElement,
+        body: document.body,
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        moonIcon: document.getElementById('moonIcon'),
+        sunIcon: document.getElementById('sunIcon'),
+        chimeToggleBtn: document.getElementById('chimeToggleBtn'),
+        chimeIconOn: document.getElementById('chimeIconOn'),
+        chimeIconOff: document.getElementById('chimeIconOff'),
+        viewBtns: document.querySelectorAll('.view-btn'),
+        focusPanel: document.getElementById('focusPanel'),
+        breathPanel: document.getElementById('breathPanel'),
+        modeTabs: document.querySelectorAll('[data-mode]'),
+        dialTicks: document.getElementById('dialTicks'),
+        dialProgress: document.getElementById('dialProgress'),
+        timerDisplay: document.getElementById('timerDisplay'),
+        timerStatus: document.getElementById('timerStatus'),
+        activeTaskBanner: document.getElementById('activeTaskBanner'),
+        activeTaskText: document.getElementById('activeTaskText'),
+        startPauseBtn: document.getElementById('startPauseBtn'),
+        startPauseLabel: document.getElementById('startPauseLabel'),
+        playIcon: document.getElementById('playIcon'),
+        pauseIcon: document.getElementById('pauseIcon'),
+        resetBtn: document.getElementById('resetBtn'),
+        skipBtn: document.getElementById('skipBtn'),
+        sessionDots: document.getElementById('sessionDots'),
+        sessionCountText: document.getElementById('sessionCountText'),
+        // Breathing
+        breathPatternBtns: document.querySelectorAll('[data-pattern]'),
+        breathRingOuter: document.getElementById('breathRingOuter'),
+        breathRingMid: document.getElementById('breathRingMid'),
+        breathCore: document.getElementById('breathCore'),
+        breathPhase: document.getElementById('breathPhase'),
+        breathCount: document.getElementById('breathCount'),
+        breathDesc: document.getElementById('breathDesc'),
+        breathToggleBtn: document.getElementById('breathToggleBtn'),
+        breathToggleLabel: document.getElementById('breathToggleLabel'),
+        // Sounds
+        stopAllSoundsBtn: document.getElementById('stopAllSoundsBtn'),
+        // Tasks
+        taskForm: document.getElementById('taskForm'),
+        taskInput: document.getElementById('taskInput'),
+        taskList: document.getElementById('taskList'),
+        taskProgressText: document.getElementById('taskProgressText'),
+        // Quote & Toast
+        quoteText: document.getElementById('quoteText'),
+        quoteRefreshBtn: document.getElementById('quoteRefreshBtn'),
+        toast: document.getElementById('toast')
+      };
+
+      /* =========================================
+         Dial Geometry & Ticks
+         ========================================= */
+      const RING_RADIUS = 108;
+      const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+      el.dialProgress.style.strokeDasharray = `${RING_CIRCUMFERENCE}`;
+      el.dialProgress.style.strokeDashoffset = '0';
+
+      (function buildDialTicks() {
+        const count = 48;
+        const svgNS = 'http://www.w3.org/2000/svg';
+        for (let i = 0; i < count; i++) {
+          const angle = (i / count) * Math.PI * 2;
+          const r = 123;
+          const dot = document.createElementNS(svgNS, 'circle');
+          dot.setAttribute('cx', (130 + Math.cos(angle) * r).toFixed(2));
+          dot.setAttribute('cy', (130 + Math.sin(angle) * r).toFixed(2));
+          dot.setAttribute('r', i % 4 === 0 ? '2' : '1.15');
+          el.dialTicks.appendChild(dot);
+        }
+      })();
+
+      /* =========================================
+         Toast Notification
+         ========================================= */
+      let toastTimeout = null;
+      function showToast(message) {
+        el.toast.textContent = message;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => el.toast.classList.remove('show'), 2800);
+      }
+
+      /* =========================================
+         Theme & Chime Controls
+         ========================================= */
+      function applyTheme() {
+        el.html.setAttribute('data-theme', state.theme);
+        const isDark = state.theme === 'dark';
+        el.moonIcon.style.display = isDark ? 'none' : 'block';
+        el.sunIcon.style.display = isDark ? 'block' : 'none';
+      }
+
+      function applyChimeIcon() {
+        el.chimeIconOn.style.display = state.chimeEnabled ? 'block' : 'none';
+        el.chimeIconOff.style.display = state.chimeEnabled ? 'none' : 'block';
+      }
+
+      el.themeToggleBtn.addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        persistState();
+      });
+
+      el.chimeToggleBtn.addEventListener('click', () => {
+        state.chimeEnabled = !state.chimeEnabled;
+        applyChimeIcon();
+        persistState();
+        showToast(state.chimeEnabled ? 'تم تفعيل التنبيه الصوتي' : 'تم كتم التنبيه الصوتي');
+      });
+
+      /* =========================================
+         View Switcher (Focus / Breathing)
+         ========================================= */
+      el.viewBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.view;
+          state.view = target;
+          el.viewBtns.forEach(b => b.classList.toggle('active', b === btn));
+          el.focusPanel.hidden = target !== 'focus';
+          el.breathPanel.hidden = target !== 'breath';
+          if (target === 'breath') {
+            el.body.dataset.mode = 'breath';
+          } else {
+            el.body.dataset.mode = state.mode;
+            stopBreathing();
+          }
+        });
+      });
+
+      /* =========================================
+         Timer Logic
+         ========================================= */
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function renderTimer() {
+        const formatted = formatTime(state.remaining);
+        el.timerDisplay.textContent = formatted;
+        const progress = state.total > 0 ? (state.remaining / state.total) : 0;
+        const offset = RING_CIRCUMFERENCE * (1 - progress);
+        el.dialProgress.style.strokeDashoffset = `${offset}`;
+
+        el.playIcon.style.display = state.running ? 'none' : 'block';
+        el.pauseIcon.style.display = state.running ? 'block' : 'none';
+        el.startPauseLabel.textContent = state.running ? 'إيقاف مؤقت' : (state.remaining < state.total ? 'استئناف' : 'ابدأ');
+
+        if (state.running) {
+          el.timerStatus.textContent = MODE_LABELS[state.mode];
+          document.title = `${formatted} · سكينة`;
+        } else {
+          el.timerStatus.textContent = state.remaining < state.total ? 'متوقف مؤقتاً' : 'جاهز للبدء';
+          document.title = 'سكينة — مساحة تركيز وتنفّس هادئة';
+        }
+      }
+
+      function renderSessionStats() {
+        const dots = el.sessionDots.querySelectorAll('.session-dot');
+        const filledCount = state.completedSessions % 4;
+        const displayFilled = (state.completedSessions > 0 && filledCount === 0) ? 4 : filledCount;
+        dots.forEach((d, idx) => d.classList.toggle('filled', idx < displayFilled));
+        el.sessionCountText.textContent = `${state.completedSessions} ${state.completedSessions === 1 ? 'جلسة مكتملة' : 'جلسات مكتملة'} اليوم`;
+      }
+
+      function setMode(mode) {
+        stopTimer();
+        state.mode = mode;
+        state.total = DURATIONS[mode];
+        state.remaining = DURATIONS[mode];
+        if (state.view === 'focus') {
+          el.body.dataset.mode = mode;
+        }
+        el.modeTabs.forEach(tab => {
+          const active = tab.dataset.mode === mode;
+          tab.classList.toggle('active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+        renderTimer();
+      }
+
+      function stopTimer() {
+        if (state.timerId) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+        state.running = false;
+      }
+
+      function startTimer() {
+        if (state.running) return;
+        state.running = true;
+        renderTimer();
+        state.timerId = setInterval(() => {
+          if (state.remaining > 0) {
+            state.remaining -= 1;
+            renderTimer();
+          } else {
+            completeSession();
+          }
+        }, 1000);
+      }
+
+      function completeSession() {
+        stopTimer();
+        if (state.chimeEnabled) {
+          playGentleChime();
+        }
+        if (state.mode === 'focus') {
+          state.completedSessions += 1;
+          persistState();
+          renderSessionStats();
+          const nextMode = state.completedSessions % 4 === 0 ? 'long' : 'short';
+          showToast(nextMode === 'long' ? 'أحسنت! وقت استراحة طويلة' : 'انتهت جلسة التركيز — خذ استراحة قصيرة');
+          setMode(nextMode);
+        } else {
+          showToast('انتهت الاستراحة — عد إلى التركيز بهدوء');
+          setMode('focus');
+        }
+      }
+
+      el.modeTabs.forEach(tab => {
+        tab.addEventListener('click', () => setMode(tab.dataset.mode));
+      });
+
+      el.startPauseBtn.addEventListener('click', () => {
+        if (state.running) {
+          stopTimer();
+          renderTimer();
+        } else {
+          startTimer();
+        }
+      });
+
+      el.resetBtn.addEventListener('click', () => {
+        stopTimer();
+        state.remaining = state.total;
+        renderTimer();
+      });
+
+      el.skipBtn.addEventListener('click', () => {
+        const nextMode = state.mode === 'focus'
+          ? ((state.completedSessions + 1) % 4 === 0 ? 'long' : 'short')
+          : 'focus';
+        setMode(nextMode);
+      });
+
+      /* Keyboard shortcuts */
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (state.view !== 'focus') return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          el.startPauseBtn.click();
+        } else if (e.key.toLowerCase() === 'r' || e.key === 'ق') {
+          el.resetBtn.click();
+        }
+      });
+
+      /* =========================================
+         Breathing Exercise Logic
+         ========================================= */
+      const BREATH_PATTERNS = {
+        box: {
+          desc: 'تنفّس الصندوق المتوازن (4-4-4-4) يساعد على تهدئة التوتر واستعادة التركيز.',
+          steps: [
+            { label: 'شهيق', seconds: 4, scale: 1.24 },
+            { label: 'ثبات', seconds: 4, scale: 1.24 },
+            { label: 'زفير', seconds: 4, scale: 0.92 },
+            { label: 'ثبات', seconds: 4, scale: 0.92 }
+          ]
+        },
+        relax: {
+          desc: 'إيقاع 4-7-8 العميق لإبطاء نبض القلب وتهدئة الذهن قبل الراحة.',
+          steps: [
+            { label: 'شهيق', seconds: 4, scale: 1.28 },
+            { label: 'ثبات', seconds: 7, scale: 1.28 },
+            { label: 'زفير', seconds: 8, scale: 0.9 }
+          ]
+        }
+      };
+
+      const breathState = {
+        pattern: 'box',
+        running: false,
+        stepIndex: 0,
+        secLeft: 0,
+        timerId: null
+      };
+
+      function applyBreathVisual(step) {
+        const dur = `${step.seconds}s`;
+        el.breathRingOuter.style.transitionDuration = dur;
+        el.breathRingMid.style.transitionDuration = dur;
+        el.breathCore.style.transitionDuration = dur;
+        el.breathRingOuter.style.transform = `scale(${step.scale})`;
+        el.breathRingMid.style.transform = `scale(${1 + (step.scale - 1) * 0.85})`;
+        el.breathCore.style.transform = `scale(${1 + (step.scale - 1) * 0.25})`;
+        el.breathPhase.textContent = step.label;
+      }
+
+      function stopBreathing() {
+        clearInterval(breathState.timerId);
+        breathState.timerId = null;
+        breathState.running = false;
+        el.breathToggleLabel.textContent = 'ابدأ التمرين';
+        el.breathPhase.textContent = 'استعد';
+        el.breathCount.textContent = '—';
+        el.breathRingOuter.style.transitionDuration = '0.8s';
+        el.breathRingMid.style.transitionDuration = '0.8s';
+        el.breathCore.style.transitionDuration = '0.8s';
+        el.breathRingOuter.style.transform = 'scale(1)';
+        el.breathRingMid.style.transform = 'scale(1)';
+        el.breathCore.style.transform = 'scale(1)';
+      }
+
+      function runBreathStep() {
+        const pattern = BREATH_PATTERNS[breathState.pattern];
+        const step = pattern.steps[breathState.stepIndex];
+        breathState.secLeft = step.seconds;
+        applyBreathVisual(step);
+        el.breathCount.textContent = String(breathState.secLeft);
+      }
+
+      el.breathPatternBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          breathState.pattern = btn.dataset.pattern;
+          el.breathPatternBtns.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          el.breathDesc.textContent = BREATH_PATTERNS[breathState.pattern].desc;
+          if (breathState.running) {
+            stopBreathing();
+          }
+        });
+      });
+
+      el.breathToggleBtn.addEventListener('click', () => {
+        if (breathState.running) {
+          stopBreathing();
+          return;
+        }
+        breathState.running = true;
+        breathState.stepIndex = 0;
+        el.breathToggleLabel.textContent = 'إيقاف التمرين';
+        runBreathStep();
+        breathState.timerId = setInterval(() => {
+          breathState.secLeft -= 1;
+          if (breathState.secLeft > 0) {
+            el.breathCount.textContent = String(breathState.secLeft);
+          } else {
+            const steps = BREATH_PATTERNS[breathState.pattern].steps;
+            breathState.stepIndex = (breathState.stepIndex + 1) % steps.length;
+            runBreathStep();
+          }
+        }, 1000);
+      });
+
+      /* =========================================
+         Web Audio Engine (Procedural Ambient Sounds + Chime)
+         ========================================= */
+      let audioCtx = null;
+      const activeSounds = {};
+
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function createNoiseBuffer(ctx, type) {
+        const bufferSize = ctx.sampleRate * 3;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+
+        if (type === 'white') {
+          for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+        } else if (type === 'pink') {
+          let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + w * 0.0555179;
+            b1 = 0.99332 * b1 + w * 0.0750759;
+            b2 = 0.96900 * b2 + w * 0.1538520;
+            b3 = 0.86650 * b3 + w * 0.3104856;
+            b4 = 0.55000 * b4 + w * 0.5329522;
+            b5 = -0.7616 * b5 - w * 0.0168980;
+            data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.04;
+            b6 = w * 0.115926;
+          }
+        } else {
+          // Brown noise
+          let last = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const w = Math.random() * 2 - 1;
+            data[i] = (last + 0.02 * w) / 1.02;
+            last = data[i];
+            data[i] *= 2.4;
+          }
+        }
+        return buffer;
+      }
+
+      function createAmbientNode(ctx, kind, initialVolume) {
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        masterGain.gain.linearRampToValueAtTime(initialVolume * 0.55, ctx.currentTime + 0.5);
+        masterGain.connect(ctx.destination);
+
+        const src = ctx.createBufferSource();
+        src.loop = true;
+
+        const disposables = [src];
+
+        if (kind === 'rain') {
+          src.buffer = createNoiseBuffer(ctx, 'pink');
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1150;
+          filter.Q.value = 0.45;
+          src.connect(filter);
+          filter.connect(masterGain);
+        } else if (kind === 'waves') {
+          src.buffer = createNoiseBuffer(ctx, 'brown');
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 420;
+
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          lfo.frequency.value = 0.11;
+          lfoGain.gain.value = 230;
+          lfo.connect(lfoGain);
+          lfoGain.connect(filter.frequency);
+          lfo.start();
+          disposables.push(lfo);
+
+          src.connect(filter);
+          filter.connect(masterGain);
+        } else if (kind === 'wind') {
+          src.buffer = createNoiseBuffer(ctx, 'pink');
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 480;
+          filter.Q.value = 2.2;
+
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          lfo.frequency.value = 0.08;
+          lfoGain.gain.value = 170;
+          lfo.connect(lfoGain);
+          lfoGain.connect(filter.frequency);
+          lfo.start();
+          disposables.push(lfo);
+
+          src.connect(filter);
+          filter.connect(masterGain);
+        } else {
+          // warm brown noise
+          src.buffer = createNoiseBuffer(ctx, 'brown');
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 260;
+          src.connect(filter);
+          filter.connect(masterGain);
+        }
+
+        src.start();
+
+        return {
+          gain: masterGain,
+          stop() {
+            const now = ctx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+            setTimeout(() => {
+              disposables.forEach(node => {
+                try { node.stop(); } catch {}
+              });
+              masterGain.disconnect();
+            }, 380);
+          }
+        };
+      }
+
+      function playGentleChime() {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const notes = [523.25, 659.25, 783.99]; // C5, E5, G5 warm soft chord
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          const start = ctx.currentTime + idx * 0.14;
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(0.08, start + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.8);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 1.9);
+        });
+      }
+
+      function updateStopAllVisibility() {
+        el.stopAllSoundsBtn.hidden = Object.keys(activeSounds).length === 0;
+      }
+
+      document.querySelectorAll('.sound-tile').forEach(tile => {
+        const kind = tile.dataset.sound;
+        const btn = tile.querySelector('.sound-toggle');
+        const slider = tile.querySelector('.volume-slider');
+
+        btn.addEventListener('click', () => {
+          if (activeSounds[kind]) {
+            activeSounds[kind].stop();
+            delete activeSounds[kind];
+            tile.classList.remove('active');
+            btn.setAttribute('aria-pressed', 'false');
+          } else {
+            const ctx = ensureAudioCtx();
+            if (!ctx) {
+              showToast('المتصفح لا يدعم تشغيل الصوت اللحظي');
+              return;
+            }
+            activeSounds[kind] = createAmbientNode(ctx, kind, parseFloat(slider.value));
+            tile.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
+          }
+          updateStopAllVisibility();
+        });
+
+        slider.addEventListener('input', () => {
+          if (activeSounds[kind] && audioCtx) {
+            const val = parseFloat(slider.value);
+            activeSounds[kind].gain.gain.setTargetAtTime(val * 0.55, audioCtx.currentTime, 0.08);
+          }
+        });
+      });
+
+      el.stopAllSoundsBtn.addEventListener('click', () => {
+        Object.keys(activeSounds).forEach(kind => {
+          activeSounds[kind].stop();
+          delete activeSounds[kind];
+          const tile = document.querySelector(`.sound-tile[data-sound="${kind}"]`);
+          if (tile) {
+            tile.classList.remove('active');
+            tile.querySelector('.sound-toggle').setAttribute('aria-pressed', 'false');
+          }
+        });
+        updateStopAllVisibility();
+      });
+
+      /* =========================================
+         Task Manager Logic
+         ========================================= */
+      function renderTasks() {
+        el.taskList.innerHTML = '';
+
+        const total = state.tasks.length;
+        const doneCount = state.tasks.filter(t => t.done).length;
+        el.taskProgressText.textContent = `${doneCount} / ${total} منجزة`;
+
+        const activeTask = state.tasks.find(t => t.id === state.activeTaskId && !t.done);
+        if (activeTask) {
+          el.activeTaskBanner.hidden = false;
+          el.activeTaskText.textContent = activeTask.text;
+        } else {
+          el.activeTaskBanner.hidden = true;
+        }
+
+        if (total === 0) {
+          const empty = document.createElement('li');
+          empty.className = 'task-empty';
+          empty.textContent = 'لا توجد مهام بعد. أضف أول مهمة لتوجيه تركيزك.';
+          el.taskList.appendChild(empty);
+          return;
+        }
+
+        state.tasks.forEach(task => {
+          const li = document.createElement('li');
+          li.className = 'task-item';
+          if (task.done) li.classList.add('done');
+          if (task.id === state.activeTaskId && !task.done) li.classList.add('is-focus');
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.className = 'task-check';
+          checkbox.checked = task.done;
+          checkbox.setAttribute('aria-label', `إنجاز ${task.text}`);
+          checkbox.addEventListener('change', () => {
+            task.done = checkbox.checked;
+            if (task.done && state.activeTaskId === task.id) {
+              const nextOpen = state.tasks.find(t => !t.done);
+              state.activeTaskId = nextOpen ? nextOpen.id : null;
+            }
+            persistState();
+            renderTasks();
+          });
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'task-text';
+          textSpan.textContent = task.text;
+          textSpan.title = 'انقر لتحديدها كمهمة التركيز الحالية';
+          textSpan.addEventListener('click', () => {
+            if (!task.done) {
+              state.activeTaskId = task.id;
+              persistState();
+              renderTasks();
+            }
+          });
+
+          const actions = document.createElement('div');
+          actions.className = 'task-actions';
+
+          const pinBtn = document.createElement('button');
+          pinBtn.type = 'button';
+          pinBtn.className = 'task-mini-btn';
+          pinBtn.title = 'تعيين كمهمة حالية';
+          pinBtn.setAttribute('aria-label', 'تعيين كمهمة حالية');
+          pinBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>`;
+          pinBtn.addEventListener('click', () => {
+            task.done = false;
+            state.activeTaskId = task.id;
+            persistState();
+            renderTasks();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'task-mini-btn delete';
+          delBtn.title = 'حذف المهمة';
+          delBtn.setAttribute('aria-label', 'حذف المهمة');
+          delBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+          delBtn.addEventListener('click', () => {
+            state.tasks = state.tasks.filter(t => t.id !== task.id);
+            if (state.activeTaskId === task.id) {
+              const nextOpen = state.tasks.find(t => !t.done);
+              state.activeTaskId = nextOpen ? nextOpen.id : null;
+            }
+            persistState();
+            renderTasks();
+          });
+
+          actions.appendChild(pinBtn);
+          actions.appendChild(delBtn);
+
+          li.appendChild(checkbox);
+          li.appendChild(textSpan);
+          li.appendChild(actions);
+          el.taskList.appendChild(li);
+        });
+      }
+
+      el.taskForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = el.taskInput.value.trim();
+        if (!text) return;
+        const newTask = {
+          id: `t_${Date.now()}`,
+          text,
+          done: false
+        };
+        state.tasks.unshift(newTask);
+        if (!state.activeTaskId) state.activeTaskId = newTask.id;
+        el.taskInput.value = '';
+        persistState();
+        renderTasks();
+      });
+
+      /* =========================================
+         Quotes
+         ========================================= */
+      function renderQuote() {
+        el.quoteText.textContent = QUOTES[state.quoteIndex];
+      }
+
+      el.quoteRefreshBtn.addEventListener('click', () => {
+        state.quoteIndex = (state.quoteIndex + 1) % QUOTES.length;
+        renderQuote();
+      });
+
+      /* =========================================
+         Initialize
+         ========================================= */
+      applyTheme();
+      applyChimeIcon();
+      renderTimer();
+      renderSessionStats();
+      renderTasks();
+      renderQuote();
+    })();
+  </script>
+</body>
+</html>
